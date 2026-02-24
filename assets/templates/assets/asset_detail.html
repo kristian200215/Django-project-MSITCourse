@@ -1,0 +1,36 @@
+{% extends "assets/base.html" %} {% block content %}
+<h2>{{ asset.name }}</h2>
+
+<p><strong>Type:</strong> {{ asset.get_asset_type_display }}</p>
+<p><strong>Cost:</strong> ${{ asset.cost }}</p>
+
+<hr />
+<h4>Maintenance History</h4>
+
+<table class="table table-bordered">
+  <thead class="table-light">
+    <tr>
+      <th>Service Date</th>
+      <th>Description</th>
+      <th>Cost</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for log in asset.maintenance_logs.all %}
+    <tr>
+      <td>{{ log.service_date }}</td>
+      <td>{{ log.description }}</td>
+      <td>${{ log.cost }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="3" class="text-center">No maintenance records found.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<a href="{% url 'maintenance-create' asset.pk %}" class="btn btn-primary">
+  Add Maintenance Record
+</a>
+
+{% endblock %}
